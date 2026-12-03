@@ -1,0 +1,13 @@
+{
+  "name": "Susun Ayat – Susun Kata Al-Qur'an",
+  "short_name": "Susun Ayat",
+  "description": "Game susun kata Al-Qur'an dengan audio, gaya Duolingo.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#58cc02",
+  "lang": "id",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
