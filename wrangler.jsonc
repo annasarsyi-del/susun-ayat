@@ -1,0 +1,12 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "susun-ayat",
+  "compatibility_date": "2025-01-01",
+  "pages_build_output_dir": "./public",
+  "kv_namespaces": [
+    { "binding": "PROGRESS", "id": "a7c515dc72ad4303b5dfa90393df9d29" }
+  ],
+  "vars": {
+    "GOOGLE_CLIENT_ID": "952621346187-nus4ep0es9ml4pq02a0o3eh9g6qikrsc.apps.googleusercontent.com"
+  }
+}
