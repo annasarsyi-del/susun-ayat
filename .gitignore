@@ -1,0 +1,14 @@
+# Secrets & local dev
+.dev.vars
+.secret-set-*
+.wrangler/
+.firebase/
+firebase-debug.log
+
+# Media promos / generated assets (tidak perlu masuk repo kode)
+*.mp4
+*.png
+HAFALANKU-*
+cara-install-*
+susun-ayat-reel.*
+susun-ayat-thumbnail.*
