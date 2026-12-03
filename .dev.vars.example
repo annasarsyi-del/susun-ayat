@@ -1,0 +1,3 @@
+# Salin menjadi .dev.vars untuk pengembangan lokal (wrangler pages dev)
+GOOGLE_CLIENT_ID=xxxxxxxx.apps.googleusercontent.com
+SESSION_SECRET=isi-dengan-string-acak-panjang
