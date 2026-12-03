@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+  <title>Susun Ayat – Game Susun Kata Al-Qur'an</title>
+  <meta name="description" content="Game susun kata Al-Qur'an dengan audio murattal, gaya Duolingo. Hafalkan Juz 30 sambil bermain." />
+  <meta name="theme-color" content="#58cc02" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <meta property="og:title" content="Susun Ayat – Game Susun Kata Al-Qur'an" />
+  <meta property="og:description" content="Susun ayat Al-Qur'an sambil mendengarkan audio. Juz 30 lengkap." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ===== HOME ===== -->
+  <section id="home" class="screen active">
+    <header class="topbar">
+      <div class="brand"><img src="/favicon.svg" alt="" class="brand-icon" /> <span>Susun Ayat</span></div>
+      <div class="stats">
+        <div class="stat streak" title="Hari beruntun">🔥 <b id="stStreak">0</b></div>
+        <div class="stat xp" title="Total XP">💎 <b id="stXp">0</b></div>
+        <div class="stat hearts" title="Nyawa">❤️ <b>5</b></div>
+        <button class="account hidden" id="btnAccount" title="Akun">
+          <span class="acc-avatar" id="accAvatar">👤</span><span class="acc-text" id="accText">Masuk</span>
+        </button>
+      </div>
+    </header>
+    <main id="path" class="path"></main>
+    <footer class="credit">Teks & audio per kata: Quran.com · Murattal: Mishary Rashid Alafasy (EveryAyah)</footer>
+  </section>
+
+  <!-- ===== LESSON ===== -->
+  <section id="lesson" class="screen">
+    <header class="lesson-top">
+      <button class="icon-btn" id="btnClose" title="Keluar">✕</button>
+      <div class="progress"><div class="progress-fill" id="progFill"></div></div>
+      <div class="hearts-count">❤️ <b id="heartCount">5</b></div>
+    </header>
+
+    <main class="lesson-body">
+      <div id="loading" class="loading">
+        <div class="spinner"></div>
+        <p>Memuat ayat...</p>
+      </div>
+
+      <div id="question" class="question hidden">
+        <div class="q-label" id="qLabel">AYAT BARU</div>
+        <h2 class="q-title" id="qTitle">Susun ayat berikut</h2>
+
+        <div class="prompt">
+          <div class="mascot" id="mascot">
+            <svg viewBox="0 0 100 106" width="96" height="102" aria-label="Maskot Susun Ayat">
+              <!-- Bayangan -->
+              <ellipse cx="50" cy="100" rx="28" ry="4.5" fill="#0002"/>
+              <!-- Baju koko & lengan -->
+              <path d="M22 93 C22 69 32 59 50 59 C68 59 78 69 78 93 Q50 98 22 93Z" fill="#f7faf7" stroke="#d8e3d8" stroke-width="2"/>
+              <path d="M25 68 C16 74 15 84 20 88 C24 91 29 86 30 78Z" fill="#f7faf7" stroke="#d8e3d8" stroke-width="2"/>
+              <path d="M75 68 C84 74 85 84 80 88 C76 91 71 86 70 78Z" fill="#f7faf7" stroke="#d8e3d8" stroke-width="2"/>
+              <!-- Kerah shanghai & bordir hijau baju koko -->
+              <path d="M40 59 Q50 66 60 59 L58 65 Q50 70 42 65 Z" fill="#58cc02"/>
+              <rect x="46.5" y="64" width="7" height="24" rx="3.5" fill="#58cc02"/>
+              <circle cx="50" cy="70" r="1.7" fill="#fff"/>
+              <circle cx="50" cy="76.5" r="1.7" fill="#fff"/>
+              <circle cx="50" cy="83" r="1.7" fill="#fff"/>
+              <!-- Leher -->
+              <rect x="44" y="52" width="12" height="10" rx="5" fill="#f1c29b"/>
+              <!-- Telinga -->
+              <circle cx="27" cy="39" r="5" fill="#f6cca6"/>
+              <circle cx="73" cy="39" r="5" fill="#f6cca6"/>
+              <!-- Kepala faceless (tanpa mata, hidung, mulut) -->
+              <circle cx="50" cy="38" r="22" fill="#fbd7b7"/>
+              <!-- Rambut sedikit di bawah peci -->
+              <path d="M29 31 Q32 23 50 23 Q68 23 71 31 Q66 28 50 28 Q34 28 29 31Z" fill="#2c2a29"/>
+              <!-- Peci hitam -->
+              <path d="M28 27 L31 11 Q50 6 69 11 L72 27 Q50 32 28 27Z" fill="#1e2228"/>
+              <path d="M32 13 Q50 9 68 13 L69 17 Q50 13 31 17Z" fill="#323842" opacity=".7"/>
+              <path d="M28 25.5 Q50 30.5 72 25.5" stroke="#111317" stroke-width="2" fill="none"/>
+            </svg>
+          </div>
+          <div class="bubble">
+            <div class="audio-row">
+              <button class="audio-btn big" id="btnPlay" title="Putar ayat">🔊</button>
+              <button class="audio-btn slow" id="btnSlow" title="Putar pelan">🐢</button>
+            </div>
+            <p class="translation" id="translation"></p>
+            <button class="link-btn hidden" id="btnShowTr">Tampilkan terjemahan</button>
+          </div>
+        </div>
+
+        <div class="answer-area" id="answer" dir="rtl"></div>
+        <div class="bank" id="bank" dir="rtl"></div>
+
+        <div class="tools">
+          <button class="chip" id="btnHint">💡 Petunjuk</button>
+          <label class="chip toggle"><input type="checkbox" id="optWordAudio" checked /> 🔈 Suara per kata</label>
+        </div>
+      </div>
+    </main>
+
+    <footer class="lesson-foot" id="foot">
+      <div class="foot-inner">
+        <button class="btn ghost" id="btnSkip">Lewati</button>
+        <button class="btn primary" id="btnCheck" disabled>Periksa</button>
+      </div>
+    </footer>
+
+    <div class="sheet" id="sheet">
+      <div class="foot-inner sheet-inner">
+        <div class="sheet-msg">
+          <div class="sheet-icon" id="sheetIcon">✔</div>
+          <div>
+            <h3 id="sheetTitle">Luar biasa!</h3>
+            <p class="sheet-ar" id="sheetAr"></p>
+            <p class="sheet-sub" id="sheetSub"></p>
+          </div>
+        </div>
+        <button class="btn" id="btnNext">Lanjut</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== RESULT ===== -->
+  <section id="result" class="screen">
+    <div class="result-box">
+      <div class="trophy" id="resIcon">🏆</div>
+      <h1 id="resTitle">Pelajaran selesai!</h1>
+      <div class="stars" id="resStars"></div>
+      <div class="res-cards">
+        <div class="res-card yellow"><span>TOTAL XP</span><b id="resXp">0</b></div>
+        <div class="res-card green"><span>AKURAT</span><b id="resAcc">0%</b></div>
+        <div class="res-card blue"><span>WAKTU</span><b id="resTime">0:00</b></div>
+      </div>
+      <button class="btn primary wide" id="btnHome">Lanjutkan</button>
+      <button class="btn ghost wide" id="btnRetry">Ulangi pelajaran</button>
+    </div>
+  </section>
+
+  <!-- ===== AKUN (login Google) ===== -->
+  <div class="modal hidden" id="authModal">
+    <div class="modal-card">
+      <button class="icon-btn modal-x" id="btnAuthClose" title="Tutup">✕</button>
+      <div id="authLoggedOut">
+        <div class="modal-emoji">☁️</div>
+        <h2>Simpan progresmu</h2>
+        <p>Masuk dengan Google agar XP, bintang, dan streak tersimpan di akunmu dan bisa dilanjutkan di HP atau komputer lain.</p>
+        <div id="gsiButton" class="gsi"></div>
+        <p class="modal-note">Kami hanya menyimpan nama, email, dan progres game.</p>
+      </div>
+      <div id="authLoggedIn" class="hidden">
+        <img id="authPic" class="auth-pic" alt="" referrerpolicy="no-referrer" />
+        <h2 id="authName">Nama</h2>
+        <p id="authEmail" class="modal-note"></p>
+        <p id="authSync" class="sync-state">☁️ Progres tersinkron</p>
+        <button class="btn red wide" id="btnLogout">Keluar</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="app.js"></script>
+  <script>
+    if ("serviceWorker" in navigator && location.protocol.startsWith("http") && location.hostname !== "localhost")
+      window.addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => {}));
+  </script>
+</body>
+</html>
